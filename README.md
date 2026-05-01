@@ -13,8 +13,6 @@ An English-to-Korean dictionary and translation extension that works entirely on
 | Feature | How to trigger | Backend |
 |---|---|---|
 | **Instant word lookup** | Select 1–2 English words on any page | Chrome built-in AI (Gemini Nano) / Edge built-in AI (Phi Silica) — **no API key required** |
-| **Translate via Gemini AI** | Select text → right-click → *Translate to Korean (by Gemini)* | Google Gemini AI `gemini-2.5-flash-lite` |
-| **Translate via Azure** | Select text → right-click → *Translate to Korean (by Azure)* | Azure Cognitive Services Translator |
 | **Enable / Disable** | Click extension icon → toggle switch | — |
 
 Additional behaviour:
@@ -50,8 +48,6 @@ If the built-in model is not available, the extension will silently skip the aut
 | **[Vue 3](https://vuejs.org/)** | UI framework for the popup and content script overlay |
 | **[Tailwind CSS v4](https://tailwindcss.com/)** | Utility-first CSS for the popup UI |
 | **[`@wxt-dev/storage`](https://wxt.dev/storage)** | Typed wrapper around `chrome.storage` |
-| **[`@google/genai`](https://www.npmjs.com/package/@google/genai)** | Google Gemini AI SDK |
-| **axios** | HTTP client for Azure Translator API calls |
 
 ---
 
@@ -103,25 +99,11 @@ npm run dev
 
 ---
 
-## Configuration
-
-Open the extension popup after installing and enter your optional API keys:
-
-| Key | Where to get it | Used for |
-|---|---|---|
-| **Gemini API Key** | [Google AI Studio](https://aistudio.google.com/) — free tier available | Right-click → *Translate to Korean (by Gemini)* |
-| **Azure AI Key** | [Azure Portal](https://portal.azure.com/) → Cognitive Services → Translator | Right-click → *Translate to Korean (by Azure)* |
-
-Both keys are stored locally in `chrome.storage.local` and never sent anywhere except their respective APIs.
-
----
-
 ## Usage
 
 1. **Enable the extension** via the popup toggle (badge turns **On**).
 2. **Select 1–2 English words** on any webpage — a yellow overlay with the Korean translation will appear near the selection.
-3. **Select any text, right-click**, and choose a translation option for longer passages.
-4. **Dismiss the overlay** by clicking, pressing `Escape`, or scrolling.
+3. **Dismiss the overlay** by clicking, pressing `Escape`, or scrolling.
 
 ---
 
@@ -136,9 +118,7 @@ Content Script (Shadow DOM)
   └─ App.vue  — overlay rendered in shadow root
 
 Background Service Worker
-  ├─ lookupBuiltinAI  → window.LanguageModel (Gemini Nano / Phi Silica)
-  ├─ bxTranslateByGemini → Gemini REST API
-  └─ bxTranslateByAzureAi → Azure Translator REST API
+  └─ lookupBuiltinAI  → window.LanguageModel (Gemini Nano / Phi Silica)
 ```
 
 ---
